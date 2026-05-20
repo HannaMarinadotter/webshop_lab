@@ -1,0 +1,42 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 20px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background-color: #222;
+
+  a {
+    color: white;
+    text-decoration: none;
+  }
+}
+
+img {
+  height: 120px;
+  object-fit: contain;
+}
+
+div {
+  padding: 10px;
+}
+
+.product-card {
+  background-color: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 10px;
+
+  h3 {
+    font-size: 16px;
+  }
+}
