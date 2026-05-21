@@ -3,6 +3,7 @@ import { useState } from "react";
 function CreatePage() {
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
+  const [image, setImage] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,8 +50,19 @@ function CreatePage() {
           onChange={(e) => setPrice(e.target.value)}
         />
 
+        <input
+          type="file"
+          onChange={(e) => {
+            if (e.target.files && e.target.files[0]) {
+              setImage(URL.createObjectURL(e.target.files[0]));
+            }
+          }}
+        />
+
         <button type="submit">Add Product</button>
       </form>
+
+      {image && <img src={image} alt="Preview" width="200" />}
     </div>
   );
 }
