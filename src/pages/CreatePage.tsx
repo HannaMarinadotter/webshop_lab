@@ -9,15 +9,22 @@ function CreatePage() {
     e.preventDefault();
 
     try {
-      const res = await fetch("https://fakestoreapi.com/products", {
+      const formData = new FormData();
+
+      const fileInput = document.querySelector(
+        'input[type="file"]'
+      ) as HTMLInputElement;
+
+      if (fileInput.files && fileInput.files[0]) {
+        formData.append("image", fileInput.files[0]);
+      }
+
+      formData.append("title", title);
+      formData.append("price", price);
+
+      const res = await fetch("http://localhost:3000/upload", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          title,
-          price,
-        }),
+        body: formData,
       });
 
       const data = await res.json();
